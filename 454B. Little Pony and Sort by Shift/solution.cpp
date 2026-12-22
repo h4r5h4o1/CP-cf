@@ -219,21 +219,24 @@ void solve(set<ll> &tyuiop)
     cin >> n;
     vector<ll> a(n);
     for(ll i = 0; i < n; i++) cin >> a[i];
-    ll c = 0;
-    ll p1 = -1;
-    ll p2 = -1;
+    ll p1 = -1, p2 = -1;
     for(ll i = 1; i < n; i++){
         if(a[i-1] > a[i]){
-            c++;
+            p1 = i-1;
             p2 = i;
         }
     }
-    if(c == 0) cout << 0 << endl;
+    if(p1 == -1) cout << 0 << endl;
     else{
-        if(c == 1){
-            if(a[n-1] > a[0]) cout << -1 << endl;
-            else cout << n-p2 << endl; 
+        ll can = true;
+        for(ll i = 1; i <= p1; i++){
+            if(a[i-1] > a[i]) can = false;
         }
+        for(ll i = p2+1; i < n; i++){
+            if(a[i-1] > a[i]) can = false;
+        }
+        if(a[n-1] > a[0]) can = false;
+        if(can) cout << n-p2 << endl;
         else cout << -1 << endl;
     }
 }
